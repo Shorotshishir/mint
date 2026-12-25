@@ -1308,6 +1308,8 @@ pub const Translate = struct {
       sb.declline().append(r_doc);
     } else if (self.expand_parameters and fn_tkn != null) {
       sb.declline().append(r_doc);
+    } else if (self.expand_parameters and fn_tkn != null) {
+      sb.declline().append(r_doc);
     } else {
       sb.softlineIf(should_softline).append(r_doc);
     }
