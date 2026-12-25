@@ -216,8 +216,12 @@ pub const Cli = struct {
   fn formatStdin(self: *Cli, cfg: fmt.FmtConfig) !void {
     var buf: [4096]u8 = undefined;
     var reader = std.Io.File.stdin().reader(self.io, &buf);
-    const input = try reader.interface.allocRemaining(self.al, .unlimited);
-    const src = try self.al.dupeZ(u8, input);
+    const src = try reader.interface.allocRemainingAlignedSentinel(
+      self.al,
+      .unlimited,
+      .of(u8),
+      0,
+    );
     var g = try Glue.init(self.io, self.al);
     var fmt_cfg = cfg;
     fmt_cfg.write_mode = .out;
